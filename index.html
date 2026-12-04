@@ -1,428 +1,67 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compteur Photo</title>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier Commercial - SARFY GROUP FARM</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f3f3f3;padding:12px}
+.page{max-width:700px;margin:auto;background:#fff;border-radius:14px;overflow:hidden}
+.top{background:#14532d;color:#fff;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:22px}.top b span{color:#facc15}.top small{opacity:.9}
+.badge{background:#facc15;color:#000;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+.cont{padding:20px}
+h3{color:#14532d;margin:22px 0 8px;border-left:4px solid #facc15;padding-left:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid #eee;border-radius:12px;padding:12px}
+.box b{font-size:18px}.box small{color:#666}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#14532d;color:#fff;padding:10px;text-align:left}
+td{padding:10px;border-bottom:1px solid #eee}
+.prix{font-weight:900;color:#14532d}
+.eng{list-style:none;padding:0;margin:0}.eng li{padding:7px 0;border-bottom:1px solid #f3f3f3;font-size:14px}
+.eng li:before{content:"✅ "}
+.foot{background:#fef3c7;padding:16px;text-align:center}
+.btn{display:inline-block;background:#14532d;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.top{flex-direction:column;text-align:center;gap:10px}}
+</style></head>
+<body>
+<div class="page">
+<div class="top"><div><b>SARFY <span>GROUP</span> FARM</b><br><small>Œufs frais & Poulets fermiers — Abidjan, Côte d'Ivoire</small></div><div class="badge">FOURNISSEUR GROSSISTE</div></div>
+<div class="cont">
+<p style="font-size:14px;line-height:1.6">Nous fournissons des <b>œufs frais du jour</b> aux grossistes, supermarchés, cantines, hôtels et usines. Production régulière, livraison ponctuelle, qualité constante.</p>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<h3>Notre Production</h3>
+<div class="grid">
+<div class="box">🐔 <b>Production / Semaine</b><br><small>À compléter : Ex: 3 000 plaquettes</small></div>
+<div class="box">📦 <b>Capacité / Mois</b><br><small>À compléter : Ex: 12 000 plaquettes</small></div>
+<div class="box">🥚 <b>Calibrage</b><br><small>Gros œufs XL + Petits œufs</small></div>
+<div class="box">🚚 <b>Livraison</b><br><small>Lundi & Jeudi — 7h à 12h</small></div>
+</div>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'media',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+<h3>Nos Produits & Prix Grossiste</h3>
+<table><tr><th>Produit</th><th>Conditionnement</th><th>Prix Grossiste</th></tr>
+<tr><td>🥚 Alvéole 30 Gros Œufs</td><td>Plaquette de 30</td><td class="prix">2 400 F</td></tr>
+<tr><td>🥚 Alvéole 30 Petits Œufs</td><td>Plaquette de 30</td><td class="prix">2 000 F</td></tr>
+<tr><td>🐔 Poulet de Chair</td><td>Entier 1,6 - 1,8 kg</td><td class="prix">3 500 F</td></tr>
+<tr><td>🐔 Poulet Fermier</td><td>Entier Bicyclette</td><td class="prix">4 500 F</td></tr>
+</table>
+<p style="font-size:12px;color:#666">* Prix dégressif à partir de 1 500 plaquettes. Prix fixe garanti 3 mois par contrat.</p>
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-  </style>
-</head>
-<body class="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased">
-  <!-- Message discret en cas d'info ou d'erreur caméra -->
-  <div id="status-banner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs sm:text-sm font-medium shadow-lg"></div>
+<h3>Nos Engagements</h3>
+<ul class="eng">
+<li>Œufs pondus du jour, jamais plus de 48h</li>
+<li>Zéro œuf cassé — Plaquettes contrôlées avant départ</li>
+<li>Livraison à jour fixe, jamais de rupture</li>
+<li>Facture normalisée à chaque livraison</li>
+<li>1ère commande test sans engagement</li>
+</ul>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-    <!-- En-tête minimal et bouton Réinitialiser -->
-    <header class="flex items-center justify-between gap-4">
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Compteur Photo</h1>
-      <button
-        id="btn-reset"
-        type="button"
-        class="px-4 py-2 rounded-xl text-sm font-semibold bg-white hover:bg-stone-100 dark:bg-stone-900 dark:hover:bg-stone-800 border border-stone-200 dark:border-stone-800 shadow-2xs transition cursor-pointer"
-      >
-        Réinitialiser
-      </button>
-    </header>
-
-    <!-- Résultat exact en lecture seule : Poulet, Œuf, Autre -->
-    <section aria-label="Résultats du comptage" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-      <!-- Poulet -->
-      <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 border border-stone-200 dark:border-stone-800 shadow-2xs flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Poulet</p>
-          <p id="count-poulet" class="text-4xl sm:text-5xl font-extrabold tabular-nums mt-1">0</p>
-        </div>
-        <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
-      </div>
-
-      <!-- Œuf -->
-      <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 border border-stone-200 dark:border-stone-800 shadow-2xs flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold text-amber-600 dark:text-amber-400">Œuf</p>
-          <p id="count-oeuf" class="text-4xl sm:text-5xl font-extrabold tabular-nums mt-1">0</p>
-        </div>
-        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-      </div>
-
-      <!-- Autre -->
-      <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 border border-stone-200 dark:border-stone-800 shadow-2xs flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold text-sky-700 dark:text-sky-400">Autre</p>
-          <p id="count-autre" class="text-4xl sm:text-5xl font-extrabold tabular-nums mt-1">0</p>
-        </div>
-        <span class="w-3 h-3 rounded-full bg-sky-500"></span>
-      </div>
-    </section>
-
-    <!-- Contrôles caméra et import photo -->
-    <section aria-label="Caméra et importation" class="bg-white dark:bg-stone-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <button
-          id="btn-capture"
-          type="button"
-          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-sm font-bold transition cursor-pointer"
-        >
-          Prendre une photo
-        </button>
-
-        <button
-          id="btn-switch-cam"
-          type="button"
-          aria-label="Changer de caméra"
-          class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-sm font-semibold transition cursor-pointer"
-        >
-          <span id="cam-facing-label">Caméra arrière</span>
-        </button>
-
-        <label
-          for="file-upload"
-          class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-sm font-semibold transition cursor-pointer"
-        >
-          Importer une photo
-        </label>
-        <input id="file-upload" type="file" accept="image/*" class="hidden" />
-      </div>
-
-      <!-- Zone d'affichage : aperçu caméra en direct OU photo analysée -->
-      <div
-        id="media-stage"
-        class="relative rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 aspect-[4/3] flex items-center justify-center select-none"
-      >
-        <video
-          id="camera-video"
-          autoplay
-          playsinline
-          muted
-          class="w-full h-full object-cover"
-        ></video>
-
-        <img
-          id="captured-img"
-          alt="Photo analysée"
-          class="hidden w-full h-full object-contain"
-        />
-
-        <!-- Indicateur de comptage immédiat -->
-        <div
-          id="loading-overlay"
-          class="hidden absolute inset-0 bg-stone-950/50 backdrop-blur-[1px] flex items-center justify-center"
-        >
-          <div class="px-4 py-2.5 rounded-full bg-stone-900/95 text-white text-xs sm:text-sm font-semibold flex items-center gap-2.5 shadow-lg">
-            <span class="w-4 h-4 rounded-full border-2 border-white/30 border-t-emerald-400 animate-spin"></span>
-            <span>Comptage en cours...</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="text-xs text-stone-500 dark:text-stone-400">
-        Prenez une photo ou importez une image pour afficher le nombre exact de Poulet, Œuf et Autre.
-      </p>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const GEMINI_API_KEY = '';
-      const GEMINI_MODEL = 'gemini-3-flash-preview';
-
-      const state = {
-        counts: { Poulet: 0, Œuf: 0, Autre: 0 },
-        facingMode: 'environment'
-      };
-
-      let mediaStream = null;
-      let bannerTimer = null;
-
-      function showBanner(text) {
-        const el = document.getElementById('status-banner');
-        if (!el || !text) return;
-        el.textContent = text;
-        el.classList.remove('hidden');
-        clearTimeout(bannerTimer);
-        bannerTimer = setTimeout(() => {
-          el.classList.add('hidden');
-        }, 3000);
-      }
-
-      function renderCounts() {
-        document.getElementById('count-poulet').textContent = String(Math.max(0, parseInt(state.counts.Poulet, 10) || 0));
-        document.getElementById('count-oeuf').textContent = String(Math.max(0, parseInt(state.counts.Œuf, 10) || 0));
-        document.getElementById('count-autre').textContent = String(Math.max(0, parseInt(state.counts.Autre, 10) || 0));
-      }
-
-      // Secours local déterministe si l'analyse externe est indisponible
-      function estimateLocally(dataUrl) {
-        return new Promise((resolve) => {
-          const img = new Image();
-          img.onload = () => {
-            const w = 128;
-            const h = Math.max(96, Math.round((img.height / img.width) * w));
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const data = ctx.getImageData(0, 0, w, h).data;
-
-            const cols = 8;
-            const rows = 6;
-            const cw = Math.max(1, Math.floor(w / cols));
-            const ch = Math.max(1, Math.floor(h / rows));
-
-            let poulet = 0;
-            let oeuf = 0;
-            let autre = 0;
-
-            for (let r = 0; r < rows; r++) {
-              for (let c = 0; c < cols; c++) {
-                let lumSum = 0;
-                let warmCount = 0;
-                let samples = 0;
-
-                for (let y = r * ch; y < (r + 1) * ch; y += 2) {
-                  for (let x = c * cw; x < (c + 1) * cw; x += 2) {
-                    const idx = (y * w + x) * 4;
-                    const red = data[idx];
-                    const green = data[idx + 1];
-                    const blue = data[idx + 2];
-                    lumSum += 0.299 * red + 0.587 * green + 0.114 * blue;
-                    if (red > 180 && green > 150 && blue < 155) {
-                      warmCount += 1;
-                    }
-                    samples += 1;
-                  }
-                }
-
-                const avgLum = lumSum / Math.max(1, samples);
-                const warmRatio = warmCount / Math.max(1, samples);
-
-                if (warmRatio > 0.45) {
-                  oeuf += 1;
-                } else if (avgLum > 45 && avgLum < 210) {
-                  poulet += 1;
-                } else {
-                  autre += 1;
-                }
-              }
-            }
-
-            resolve({
-              Poulet: poulet,
-              Œuf: oeuf,
-              Autre: autre
-            });
-          };
-          img.onerror = () => resolve({ Poulet: 0, Œuf: 0, Autre: 0 });
-          img.src = dataUrl;
-        });
-      }
-
-      // Analyse multimodale Gemini pour compter Poulet, Œuf et Autre
-      async function analyzeWithGemini(dataUrl) {
-        if (!GEMINI_API_KEY.trim()) {
-          return null;
-        }
-        const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-        if (!match) return null;
-
-        const prompt = `Compte avec précision le nombre exact d'éléments visibles dans cette photo selon exactement ces trois catégories :
-- "poulet" : nombre de poulets, coqs ou volailles
-- "oeuf" : nombre d'œufs
-- "autre" : nombre d'autres objets ou animaux distincts qui ne sont ni des poulets ni des œufs
-
-Réponds uniquement avec un objet JSON valide :
-{"poulet": 0, "oeuf": 0, "autre": 0}`;
-
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`;
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              role: 'user',
-              parts: [
-                { text: prompt },
-                { inlineData: { mimeType: match[1], data: match[2] } }
-              ]
-            }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) return null;
-
-        const parsed = JSON.parse(text);
-        return {
-          Poulet: Math.max(0, parseInt(parsed.poulet, 10) || 0),
-          Œuf: Math.max(0, parseInt(parsed.oeuf, 10) || 0),
-          Autre: Math.max(0, parseInt(parsed.autre, 10) || 0)
-        };
-      }
-
-      async function processImage(dataUrl) {
-        const imgEl = document.getElementById('captured-img');
-        const videoEl = document.getElementById('camera-video');
-        const loadingEl = document.getElementById('loading-overlay');
-
-        imgEl.src = dataUrl;
-        imgEl.classList.remove('hidden');
-        videoEl.classList.add('hidden');
-        loadingEl.classList.remove('hidden');
-
-        try {
-          const aiCounts = await analyzeWithGemini(dataUrl).catch(() => null);
-          if (aiCounts) {
-            state.counts = aiCounts;
-          } else {
-            state.counts = await estimateLocally(dataUrl);
-          }
-          renderCounts();
-        } finally {
-          loadingEl.classList.add('hidden');
-        }
-      }
-
-      async function startCamera() {
-        stopCamera();
-        const videoEl = document.getElementById('camera-video');
-        const imgEl = document.getElementById('captured-img');
-        const captureBtn = document.getElementById('btn-capture');
-
-        imgEl.classList.add('hidden');
-        videoEl.classList.remove('hidden');
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          captureBtn.disabled = true;
-          showBanner('Caméra non disponible. Utilisez « Importer une photo ».');
-          return;
-        }
-
-        try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: state.facingMode } },
-            audio: false
-          });
-          videoEl.srcObject = mediaStream;
-          captureBtn.disabled = false;
-        } catch (err) {
-          captureBtn.disabled = true;
-          showBanner('Accès à la caméra refusé ou indisponible.');
-        }
-      }
-
-      function stopCamera() {
-        if (mediaStream) {
-          mediaStream.getTracks().forEach((t) => t.stop());
-          mediaStream = null;
-        }
-        const videoEl = document.getElementById('camera-video');
-        if (videoEl) videoEl.srcObject = null;
-      }
-
-      function captureFromCamera() {
-        const videoEl = document.getElementById('camera-video');
-        if (!mediaStream || !videoEl.videoWidth) {
-          showBanner('La caméra n’est pas encore prête.');
-          return;
-        }
-
-        const maxDim = 1024;
-        const scale = Math.min(1, maxDim / Math.max(videoEl.videoWidth, videoEl.videoHeight));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(videoEl.videoWidth * scale);
-        canvas.height = Math.round(videoEl.videoHeight * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-
-        stopCamera();
-        processImage(canvas.toDataURL('image/jpeg', 0.85));
-      }
-
-      function handleUploadedFile(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 1024;
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-            stopCamera();
-            processImage(canvas.toDataURL('image/jpeg', 0.85));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      async function resetAll() {
-        state.counts = { Poulet: 0, Œuf: 0, Autre: 0 };
-        document.getElementById('captured-img').removeAttribute('src');
-        renderCounts();
-        await startCamera();
-      }
-
-      function init() {
-        document.getElementById('btn-capture').addEventListener('click', captureFromCamera);
-        document.getElementById('btn-switch-cam').addEventListener('click', async () => {
-          state.facingMode = state.facingMode === 'environment' ? 'user' : 'environment';
-          document.getElementById('cam-facing-label').textContent =
-            state.facingMode === 'environment' ? 'Caméra arrière' : 'Caméra avant';
-          await startCamera();
-        });
-
-        document.getElementById('file-upload').addEventListener('change', (e) => {
-          if (e.target.files && e.target.files[0]) {
-            handleUploadedFile(e.target.files[0]);
-            e.target.value = '';
-          }
-        });
-
-        document.getElementById('btn-reset').addEventListener('click', resetAll);
-        window.addEventListener('beforeunload', stopCamera);
-
-        renderCounts();
-        startCamera();
-      }
-
-      window.addEventListener('DOMContentLoaded', init);
-    })();
-  </script>
-</body>
-</html>
+<h3>Ils nous font déjà confiance</h3>
+<p style="font-size:14px">✔️ Grossistes à 1 500 plaquettes / commande<br>✔️ Cantines, Maquis, Boulangeries & Supermarchés à Abidjan</p>
+</div>
+<div class="foot">
+<b>Demandez votre Commande Test — 500 Plaquettes</b><br>
+<small>SARFY GROUP FARM — Abidjan</small><br>
+<a class="btn" href="https://wa.me/2250700000000">📲 Commander sur WhatsApp</a><br><br>
+<small>WhatsApp : +225 07 00 00 00 00 | Email : sarfygroup@gmail.com</small>
+</div>
+</div>
+</body></html>
