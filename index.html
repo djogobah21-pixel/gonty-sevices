@@ -1,81 +1,71 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SARFY GROUP - Commande Pro</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f5}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Arial}body{margin:0;background:#eef2f5;padding-bottom:20px;color:#111}
 .phone{max-width:430px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.12)}
-/* LOGO + HAUT */
-.top{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:18px;text-align:center;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:20}
-.logo-box{width:84px;height:84px;background:#fff;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:4px solid #facc15}
-.logo-box img{width:100%;height:100%;object-fit:cover}.logo-box span{font-size:40px}
-.top b{font-size:26px}.top b span{color:#facc15}
-.lang{display:flex;gap:10px;padding:12px}.lang button{flex:1;padding:13px;border-radius:999px;border:2px solid #14532d;background:#fff;font-weight:900}.lang button.on{background:#14532d;color:#fff}
-.card{margin:12px;border:1px solid #e5e7eb;border-radius:20px;padding:14px}
-/* DEFILEMENT VERTICAL */
-.vertical{max-height:680px;overflow-y:auto;padding:4px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
-.vertical::-webkit-scrollbar{width:10px}.vertical::-webkit-scrollbar-thumb{background:#14532d;border-radius:10px}.vertical::-webkit-scrollbar-track{background:#e5e7eb;border-radius:10px}
-.prod{border:2px solid #facc15;border-radius:18px;overflow:hidden;background:#fff}
-.prod img{width:100%;height:200px;object-fit:cover;display:block}
-.prod-info{padding:14px}.prix{font-size:22px;font-weight:900;color:#14532d}
+.top{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:20px 18px 16px;text-align:center;position:sticky;top:0;z-index:10;border-radius:0 0 22px 22px}
+.top b{font-size:28px;letter-spacing:.5px}.top b span{color:#facc15}.top small{opacity:.9}
+.lang{display:flex;gap:10px;padding:14px}.lang button{flex:1;padding:14px;border-radius:999px;border:2px solid #14532d;background:#fff;font-size:17px;font-weight:900}.lang button.on{background:#14532d;color:#fff}
+.card{margin:12px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:16px}
+.card h2{font-size:19px;margin:0 0 10px}
+.bigbtn{display:flex;align-items:center;gap:12px;width:100%;padding:16px;margin:8px 0;border:2px solid #e5e7eb;background:#f8fafc;border-radius:16px;font-size:19px;font-weight:800;text-align:left}.bigbtn.on{background:#fef9c3;border-color:#14532d}.bigbtn .emo{font-size:34px}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x mandatory}.scroll::-webkit-scrollbar{height:10px}.scroll::-webkit-scrollbar-thumb{background:#14532d;border-radius:10px}.scroll::-webkit-scrollbar-track{background:#e5e7eb;border-radius:10px}
+.prod{min-width:235px;border:2px solid #facc15;border-radius:18px;padding:14px;background:#fff;scroll-snap-align:start}.prod .emo{font-size:58px}.prix{font-size:22px;font-weight:900;color:#14532d}
 .cal{display:flex;gap:6px;margin:10px 0}.cal button{flex:1;padding:10px;border:2px solid #ddd;background:#fff;border-radius:10px;font-weight:800}.cal button.on{background:#14532d;color:#fff}
 .qty{display:flex;gap:10px;align-items:center;justify-content:center}.qty button{width:54px;height:54px;font-size:28px;border:none;border-radius:14px;background:#14532d;color:#fff}.qty b{font-size:26px;min-width:50px;text-align:center}
-.add{width:100%;padding:13px;margin-top:10px;border:none;border-radius:12px;background:#facc15;font-weight:900;font-size:16px}
-.bigbtn{display:flex;align-items:center;gap:12px;width:100%;padding:14px;margin:8px 0;border:2px solid #e5e7eb;background:#f8fafc;border-radius:16px;font-size:18px;font-weight:800}.bigbtn.on{background:#fef9c3;border-color:#14532d}.bigbtn .emo{font-size:32px}
-.voice{width:100%;padding:14px;border:none;border-radius:14px;background:#14532d;color:#fff;font-weight:800;margin-top:10px}
-.day{display:flex;gap:8px}.day button{flex:1;padding:13px;border:2px solid #ddd;background:#fff;border-radius:12px;font-weight:800}.day button.on{background:#14532d;color:#fff}
-input{width:100%;padding:14px;margin-top:8px;border:2px solid #e5e7eb;border-radius:12px;font-size:16px}
+.add{width:100%;padding:12px;margin-top:10px;border:none;border-radius:12px;background:#facc15;font-weight:900;font-size:16px}
+.voice{width:100%;padding:14px;border:none;border-radius:14px;background:#14532d;color:#fff;font-size:17px;font-weight:800;margin-top:10px}
+.day{display:flex;gap:8px}.day button{flex:1;padding:14px;border:2px solid #ddd;background:#fff;border-radius:12px;font-weight:800}.day button.on{background:#14532d;color:#fff}
+input{width:100%;padding:14px;margin-top:8px;border:2px solid #e5e7eb;border-radius:12px;font-size:16px;background:#f8fafc}
 .total{text-align:center;font-size:26px;font-weight:900;color:#14532d}
-.order{width:calc(100% - 24px);margin:12px;padding:18px;border:none;border-radius:16px;background:#facc15;font-size:21px;font-weight:900}
-#facture{display:none;margin:12px;padding:18px;border-radius:18px;border:2px dashed #14532d}
-.panier{background:#fef9c3;margin:12px;padding:14px;border-radius:14px;font-weight:700}
+.order{width:calc(100% - 24px);margin:12px;padding:18px;border:none;border-radius:16px;background:#facc15;font-size:21px;font-weight:900;box-shadow:0 6px 16px rgba(250,204,21,.4)}
+#facture{display:none;margin:12px;padding:18px;border-radius:18px;border:2px dashed #14532d;background:#fff}
+.panier{background:#fef9c3;margin:12px;padding:14px;border-radius:14px;font-weight:700;font-size:15px}
+.hint{text-align:center;color:#6b7280;font-size:13px}
 </style></head>
 <body><div class="phone">
-<!-- LOGO ENTREPRISE -->
-<div class="top">
-<div class="logo-box">
-<!-- METTEZ VOTRE LOGO ICI : remplacez logo-sarfy.png par votre fichier -->
-<img src="logo-sarfy.png" onerror="this.style.display='none';document.getElementById('logo-emoji').style.display='block'">
-<span id="logo-emoji" style="display:none">🥚</span>
-</div>
-<b>SARFY <span>GROUP</span></b><br><small>Commande Facile - Même sans lire, Vous pouvez commander</small></div>
+<div class="top"><b>SARFY <span>GROUP</span> 🥚</b><br><small id="top-sub">Commande Facile - Même sans lire, Vous pouvez commander</small></div>
 
 <div class="lang"><button id="btn-fr" class="on" onclick="setLang('fr')">🇫🇷 FRANÇAIS</button><button id="btn-dioula" onclick="setLang('dioula')">🗣️ DIOULA</button></div>
+<p class="hint" id="hint">↔️ Faites glisser pour voir tous les produits</p>
 
-<div class="card"><h2>1️⃣ QUI ÊTES-VOUS ?</h2>
-<button class="bigbtn" onclick="setType('Usine',this)"><span class="emo">🏭</span> USINE</button>
-<button class="bigbtn" onclick="setType('Boulangerie',this)"><span class="emo">🥐</span> BOULANGERIE</button>
-<button class="bigbtn" onclick="setType('Cantine',this)"><span class="emo">🍽️</span> CANTINE</button>
-<button class="bigbtn" onclick="setType('Grossiste',this)"><span class="emo">📦</span> GROSSISTE</button></div>
-
-<div class="card"><h2>2️⃣ QUE VOULEZ-VOUS ?</h2><small>⬇️ <b>Faites défiler vers le bas</b> pour voir tous les produits avec leurs vraies photos. Choisissez le calibre, puis touchez AJOUTER.</small>
-<!-- DEFILEMENT VERTICAL -->
-<div class="vertical">
-<!-- GROS OEUFS - VRAIE PHOTO -->
-<div class="prod"><img src="https://cdn.zeptonow.com/production/ik-seo/tr:,ar-2400-2400,pr-true,f-auto,q-80/cms/product_variant/44257c22-ac53-4362-b002-f1fe9ad3e5ed/Upf-Healthy-Brown-Eggs-Tray.jpeg" alt="Gros Oeufs"><div class="prod-info"><h3>GROS OEUFS - 30 oeufs</h3><div class="prix">2 000 F / casier</div><small>✅ Frais du jour - Vraie photo</small><p><b>Calibre :</b></p><div class="cal"><button class="on" onclick="setCal('gros','XL',this)">XL</button><button onclick="setCal('gros','L',this)">L</button><button onclick="setCal('gros','M',this)">M</button></div><div class="qty"><button onclick="chg('gros',-10)">-</button><b id="q-gros">0</b><button onclick="chg('gros',10)">+</button></div><button class="add" onclick="ajouter('gros')">+ AJOUTER</button></div></div>
-<!-- PETITS OEUFS - VRAIE PHOTO -->
-<div class="prod"><img src="https://imagefree-dev.s3.us-west-2.amazonaws.com/storage/small/en/many-white-eggs-in-shop.jpg" alt="Petits Oeufs"><div class="prod-info"><h3>PETITS OEUFS - 30 oeufs</h3><div class="prix">2 000 F / casier</div><small>✅ Économique - Vraie photo</small><p><b>Calibre :</b></p><div class="cal"><button onclick="setCal('petit','XL',this)">XL</button><button onclick="setCal('petit','L',this)">L</button><button class="on" onclick="setCal('petit','M',this)">M</button></div><div class="qty"><button onclick="chg('petit',-10)">-</button><b id="q-petit">0</b><button onclick="chg('petit',10)">+</button></div><button class="add" onclick="ajouter('petit')">+ AJOUTER</button></div></div>
-<!-- POULET CHAIR -->
-<div class="prod"><img src="https://lfmimages.blob.core.windows.net/connect/globalproducers/82a87dc7-0fb8-413e-1f3d-08debe6ee01c/Chicken%20BBQ.jpg?t=639219712955978060" alt="Poulet"><div class="prod-info"><h3>POULET CHAIR</h3><div class="prix">3 500 F</div><small>Entier 1,6 - 1,8 kg</small><p><b>Calibre :</b></p><div class="cal"><button class="on" onclick="setCal('chair','Gros',this)">Gros</button><button onclick="setCal('chair','Moyen',this)">Moyen</button></div><div class="qty"><button onclick="chg('chair',-1)">-</button><b id="q-chair">0</b><button onclick="chg('chair',1)">+</button></div><button class="add" onclick="ajouter('chair')">+ AJOUTER</button></div></div>
-<!-- POULET FERMIER -->
-<div class="prod"><img src="https://www.shutterstock.com/?mase_doc_id=6971653541158214515" alt="Oeufs Fermier"><div class="prod-info"><h3>POULET FERMIER</h3><div class="prix">4 500 F</div><small>Bicyclette - Goût village</small><p><b>Calibre :</b></p><div class="cal"><button class="on" onclick="setCal('fermier','Gros',this)">Gros</button><button onclick="setCal('fermier','Moyen',this)">Moyen</button></div><div class="qty"><button onclick="chg('fermier',-1)">-</button><b id="q-fermier">0</b><button onclick="chg('fermier',1)">+</button></div><button class="add" onclick="ajouter('fermier')">+ AJOUTER</button></div></div>
+<div class="card"><h2 id="t1">1️⃣ QUI ÊTES-VOUS ?</h2>
+<button class="bigbtn" onclick="setType('Usine',this)"><span class="emo">🏭</span><span data-fr="USINE" data-dioula="USINE">USINE</span></button>
+<button class="bigbtn" onclick="setType('Boulangerie',this)"><span class="emo">🥐</span><span data-fr="BOULANGERIE" data-dioula="BOULANGERIE">BOULANGERIE</span></button>
+<button class="bigbtn" onclick="setType('Cantine',this)"><span class="emo">🍽️</span><span data-fr="CANTINE" data-dioula="CANTINE">CANTINE</span></button>
+<button class="bigbtn" onclick="setType('Grossiste',this)"><span class="emo">📦</span><span data-fr="GROSSISTE" data-dioula="GROSSISTE">GROSSISTE</span></button>
 </div>
-<button class="voice" onclick="parler(panierVoix())">🔊 ÉCOUTER VOTRE PANIER</button></div>
+
+<div class="card"><h2 id="t2">2️⃣ QUE VOULEZ-VOUS ?</h2><small id="t2sub">Choisissez le calibre, puis touchez AJOUTER.</small>
+<div class="scroll">
+<div class="prod"><div class="emo">🥚</div><h3 data-fr="GROS OEUFS - 30 oeufs" data-dioula="FAN SEREBA - 30">GROS OEUFS - 30 oeufs</h3><div class="prix">2 000 F / casier</div><small>✅ Frais du jour</small><p><b>Calibre :</b></p><div class="cal"><button class="on" onclick="setCal('gros','XL',this)">XL</button><button onclick="setCal('gros','L',this)">L</button><button onclick="setCal('gros','M',this)">M</button></div><div class="qty"><button onclick="chg('gros',-10)">-</button><b id="q-gros">0</b><button onclick="chg('gros',10)">+</button></div><button class="add" onclick="ajouter('gros')">+ <span data-fr="AJOUTER" data-dioula="KA FARA">AJOUTER</span></button></div>
+<div class="prod"><div class="emo">🥚</div><h3 data-fr="PETITS OEUFS - 30 oeufs" data-dioula="FAN MISININ - 30">PETITS OEUFS - 30 oeufs</h3><div class="prix">2 000 F / casier</div><small>✅ Économique</small><p><b>Calibre :</b></p><div class="cal"><button onclick="setCal('petit','XL',this)">XL</button><button onclick="setCal('petit','L',this)">L</button><button class="on" onclick="setCal('petit','M',this)">M</button></div><div class="qty"><button onclick="chg('petit',-10)">-</button><b id="q-petit">0</b><button onclick="chg('petit',10)">+</button></div><button class="add" onclick="ajouter('petit')">+ <span data-fr="AJOUTER" data-dioula="KA FARA">AJOUTER</span></button></div>
+<div class="prod"><div class="emo">🐔</div><h3 data-fr="POULET CHAIR" data-dioula="SHE CHAIR">POULET CHAIR</h3><div class="prix">3 500 F</div><small>Entier 1,6 - 1,8 kg</small><p><b>Calibre :</b></p><div class="cal"><button class="on" onclick="setCal('chair','Gros',this)">Gros</button><button onclick="setCal('chair','Moyen',this)">Moyen</button></div><div class="qty"><button onclick="chg('chair',-1)">-</button><b id="q-chair">0</b><button onclick="chg('chair',1)">+</button></div><button class="add" onclick="ajouter('chair')">+ <span data-fr="AJOUTER" data-dioula="KA FARA">AJOUTER</span></button></div>
+<div class="prod"><div class="emo">🐔</div><h3 data-fr="POULET FERMIER" data-dioula="SHE FERE">POULET FERMIER</h3><div class="prix">4 500 F</div><small>Bicyclette</small><p><b>Calibre :</b></p><div class="cal"><button class="on" onclick="setCal('fermier','Gros',this)">Gros</button><button onclick="setCal('fermier','Moyen',this)">Moyen</button></div><div class="qty"><button onclick="chg('fermier',-1)">-</button><b id="q-fermier">0</b><button onclick="chg('fermier',1)">+</button></div><button class="add" onclick="ajouter('fermier')">+ <span data-fr="AJOUTER" data-dioula="KA FARA">AJOUTER</span></button></div>
+</div>
+<button class="voice" onclick="parler(panierVoix())">🔊 <span id="voice-panier">ÉCOUTER VOTRE PANIER</span></button>
+</div>
 
 <div class="panier" id="panier">🧺 Votre panier est vide.</div>
 <div class="total" id="total">Total : 0 F</div>
 
-<div class="card"><h2>3️⃣ QUAND VOULEZ-VOUS ÊTRE LIVRÉ(E) ?</h2>
+<div class="card"><h2 id="t3">3️⃣ QUAND VOULEZ-VOUS ÊTRE LIVRÉ(E) ?</h2>
 <div class="day"><button class="on" onclick="setDay('Lundi',this)">📅 LUNDI</button><button onclick="setDay('Jeudi',this)">📅 JEUDI</button></div>
-<label style="font-weight:800;display:block;margin-top:14px">📱 Votre numéro WhatsApp</label><input id="tel" placeholder="Ex: 01 42 99 55 81">
-<label style="font-weight:800;display:block;margin-top:12px">📍 Votre adresse de livraison</label><input id="adr" placeholder="Ex: Yopougon Zone Industrielle"></div>
+<label style="font-weight:800;display:block;margin-top:14px">📱 Votre numéro WhatsApp</label><input id="tel" placeholder="Ex: 01 42 99 55 81" inputmode="numeric">
+<label style="font-weight:800;display:block;margin-top:12px">📍 Votre adresse de livraison</label><input id="adr" placeholder="Ex: Yopougon Zone Industrielle">
+</div>
 
-<button class="order" onclick="commander()">✅ COMMANDER → Recevoir Votre facture</button>
+<button class="order" id="btn-order" onclick="commander()">✅ COMMANDER → Recevoir Votre facture</button>
 
 <div id="facture"><h2 style="text-align:center">🧾 SARFY GROUP - FACTURE</h2>
 <p><b>Numéro :</b> <span id="f-num"></span></p><p><b>Client :</b> <span id="f-type"></span></p><p><b>Téléphone :</b> <span id="f-tel"></span></p><p><b>Adresse :</b> <span id="f-adr"></span></p><p><b>Livraison :</b> <span id="f-jour"></span> - 7h à 12h</p><hr><div id="f-detail"></div><p style="font-size:22px">Total : <b id="f-total"></b></p><p>✅ Merci de Votre confiance !</p>
 <button class="voice" onclick="window.print()">🖨️ IMPRIMER VOTRE FACTURE</button>
 <button class="voice" style="background:#facc15;color:#000" onclick="parler(factureVoix())">🔊 ÉCOUTER VOTRE FACTURE</button></div>
+
+<div class="card" style="text-align:center;font-size:14px">📱 <b>Côté SARFY :</b><br>En ligne → WhatsApp instantané<br>Hors ligne → SMS automatique + Commande enregistrée</div>
 </div>
+
 <script>
 let lang='fr', type='Usine', jour='Lundi';
 let prix={gros:2000,petit:2000,chair:3500,fermier:4500};
@@ -83,10 +73,17 @@ let nomsFR={gros:'Gros Oeufs',petit:'Petits Oeufs',chair:'Poulet Chair',fermier:
 let nomsDIO={gros:'Fan Sereba',petit:'Fan Misinin',chair:'She Chair',fermier:'She Fere'};
 let cal={gros:'XL',petit:'M',chair:'Gros',fermier:'Gros'};
 let panier={gros:0,petit:0,chair:0,fermier:0};
-function setLang(l){lang=l;document.getElementById('btn-fr').classList.toggle('on',l=='fr');document.getElementById('btn-dioula').classList.toggle('on',l=='dioula');parler(l=='fr'?'Francais choisi. Bienvenue chez Sarfy Group.':'I ni ce, ka da Sarfy Group la. An be aw deme.');}
+let TXT={
+fr:{t1:'1️⃣ QUI ÊTES-VOUS ?',t2:'2️⃣ QUE VOULEZ-VOUS ?',t2sub:'Choisissez le calibre, puis touchez AJOUTER.',t3:'3️⃣ QUAND VOULEZ-VOUS ÊTRE LIVRÉ(E) ?',voicePanier:'ÉCOUTER VOTRE PANIER',order:'✅ COMMANDER → Recevoir Votre facture',top:'Commande Facile - Même sans lire, Vous pouvez commander',hint:'↔️ Faites glisser pour voir tous les produits',vide:'🧺 Votre panier est vide.',bienvenue:'Bonjour, bienvenue chez Sarfy Group. Choisissez qui Vous êtes, faites défiler, choisissez Vos produits, appuyez sur commander. Nous nous occupons du reste.'},
+dioula:{t1:'1️⃣ I YE JON YE ?',t2:'2️⃣ I BƐ MUN FƐ ?',t2sub:'Aw ye calibre sugandi, ka fara.',t3:'3️⃣ I BƐ A FƐ AN KA NA TUMA JUMEN ?',voicePanier:'AW KA PANIER LAMƐN',order:'✅ COMMANDER → Aw ka facture soro',top:'Commander nɔgɔya - Ni aw te kalan, aw be se ka commander',hint:'↔️ Aw ye a magasa ka produit bɛɛ ye',vide:'🧺 Aw ka panier lankolon lo.',bienvenue:'I ni ce, ka da Sarfy Group la. I ye jon ye, i ye i ka fɛn sugandi, i ye commander digi. An be aw deme.'}
+};
+function setLang(l){lang=l;document.getElementById('btn-fr').classList.toggle('on',l=='fr');document.getElementById('btn-dioula').classList.toggle('on',l=='dioula');
+let t=TXT[l];document.getElementById('t1').innerText=t.t1;document.getElementById('t2').innerText=t.t2;document.getElementById('t2sub').innerText=t.t2sub;document.getElementById('t3').innerText=t.t3;document.getElementById('voice-panier').innerText=t.voicePanier;document.getElementById('btn-order').innerText=t.order;document.getElementById('top-sub').innerText=t.top;document.getElementById('hint').innerText=t.hint;
+document.querySelectorAll('[data-fr]').forEach(e=>{e.innerText=l=='fr'?e.dataset.fr:e.dataset.dioula});
+parler(t.bienvenue);}
 function noms(){return lang=='fr'?nomsFR:nomsDIO;}
 function setType(t,el){type=t;document.querySelectorAll('.bigbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');parler(lang=='fr'?type+' choisi. Merci.':'A sugandira. I ni ce.');}
-function setDay(j,el){jour=j;document.querySelectorAll('.day button').forEach(b=>b.classList.remove('on'));el.classList.add('on');parler(lang=='fr'?'Livraison '+jour+'.':'An be na '+jour+'.');}
+function setDay(j,el){jour=j;document.querySelectorAll('.day button').forEach(b=>b.classList.remove('on'));el.classList.add('on');parler(lang=='fr'?'Livraison '+jour+'. Merci.':'An be na '+jour+'.');}
 function setCal(p,c,el){cal[p]=c;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');parler(lang=='fr'?'Calibre '+c+' choisi.':'Calibre '+c+' sugandira.');}
 function chg(p,d){let e=document.getElementById('q-'+p);let v=parseInt(e.innerText)+d;if(v<0)v=0;e.innerText=v;}
 function ajouter(p){let q=parseInt(document.getElementById('q-'+p).innerText);if(q==0){parler(lang=='fr'?'Choisissez d abord la quantité.':'Aw ye hakɛ sugandi folo.');return;}panier[p]=q;updatePanier();parler(lang=='fr'?q+' '+noms()[p]+' calibre '+cal[p]+' ajouté. Merci.':q+' '+noms()[p]+' fara. I ni ce.');}
@@ -95,11 +92,11 @@ function panierTexte(){let a=[];for(let k in panier)if(panier[k]>0)a.push(panier
 function panierVoix(){return lang=='fr'?'Vous avez choisi : '+panierTexte()+'. Total '+total().toLocaleString()+' francs.':'I ye sugandi : '+panierTexte()+'. A be ben : '+total().toLocaleString()+' francs.';}
 function factureVoix(){return lang=='fr'?'Merci, Votre commande est reçue. '+panierTexte()+'. Total '+total().toLocaleString()+' francs. Nous arrivons '+jour+'. Merci de Votre confiance.':'I ni ce, aw ka commande minɛna. '+panierTexte()+'. A be ben '+total().toLocaleString()+' francs. An be na '+jour+'. I ni ce.';}
 function updatePanier(){document.getElementById('panier').innerText='🧺 '+panierTexte();document.getElementById('total').innerText='Total : '+total().toLocaleString()+' F';}
-function parler(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=0.88;speechSynthesis.speak(u);}catch(e){}}
+function parler(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang=='fr'?'fr-FR':'fr-FR';u.rate=0.88;u.pitch=1;speechSynthesis.speak(u);}catch(e){}}
 function commander(){
 let tel=document.getElementById('tel').value, adr=document.getElementById('adr').value;
-if(total()==0){parler(lang=='fr'?'Votre panier est vide.':'Aw ka panier lankolon lo.');alert('Veuillez ajouter un produit.');return;}
-if(!tel||!adr){parler(lang=='fr'?'Veuillez mettre Votre numero et Votre adresse. Merci.':'Aw ye aw ka numero ni aw ka sooro bla.');alert('Veuillez mettre Votre numéro + Votre adresse');return;}
+if(total()==0){parler(lang=='fr'?'Votre panier est vide. Veuillez ajouter un produit.':'Aw ka panier lankolon lo.');alert(lang=='fr'?'Veuillez ajouter au moins un produit.':'Aw ye fɛn dɔ fara.');return;}
+if(!tel||!adr){parler(lang=='fr'?'Veuillez mettre Votre numero et Votre adresse. Merci.':'Aw ye aw ka numero ni aw ka sooro bla.');alert(lang=='fr'?'Veuillez mettre Votre numéro + Votre adresse':'Aw ye numero ni sooro bla');return;}
 let num='SG-'+Math.floor(100+Math.random()*900);
 document.getElementById('f-num').innerText=num;document.getElementById('f-type').innerText=type;document.getElementById('f-tel').innerText=tel;document.getElementById('f-adr').innerText=adr;document.getElementById('f-jour').innerText=jour;
 let det='';for(let k in panier)if(panier[k]>0)det+=`<p>${panier[k]} x ${noms()[k]} - Calibre ${cal[k]} = ${(panier[k]*prix[k]).toLocaleString()} F</p>`;
@@ -108,6 +105,6 @@ document.getElementById('facture').style.display='block';document.getElementById
 parler(factureVoix());
 let msg=`NOUVELLE COMMANDE SARFY%0ACommande: ${num}%0AClient: ${type}%0ATel: ${tel}%0AAdresse: ${adr}%0A${encodeURIComponent(panierTexte())}%0ATotal: ${total().toLocaleString()} F%0ALivraison: ${jour}`;
 setTimeout(()=>{window.open('https://wa.me/2250142995581?text='+msg,'_blank')},800);
-alert('✅ Commande envoyée ! Vous avez Votre facture ci-dessous.');
+alert(lang=='fr'?'✅ Commande envoyée ! Vous avez Votre facture ci-dessous.':'✅ Commande cira ! Aw ka facture be duguma.');
 }
 </script></body></html>
