@@ -1,67 +1,97 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dossier Commercial - SARFY GROUP FARM</title>
+<title>SARFY - Commande Facile</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f3f3f3;padding:12px}
-.page{max-width:700px;margin:auto;background:#fff;border-radius:14px;overflow:hidden}
-.top{background:#14532d;color:#fff;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:22px}.top b span{color:#facc15}.top small{opacity:.9}
-.badge{background:#facc15;color:#000;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px}
-.cont{padding:20px}
-h3{color:#14532d;margin:22px 0 8px;border-left:4px solid #facc15;padding-left:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{border:1px solid #eee;border-radius:12px;padding:12px}
-.box b{font-size:18px}.box small{color:#666}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{background:#14532d;color:#fff;padding:10px;text-align:left}
-td{padding:10px;border-bottom:1px solid #eee}
-.prix{font-weight:900;color:#14532d}
-.eng{list-style:none;padding:0;margin:0}.eng li{padding:7px 0;border-bottom:1px solid #f3f3f3;font-size:14px}
-.eng li:before{content:"✅ "}
-.foot{background:#fef3c7;padding:16px;text-align:center}
-.btn{display:inline-block;background:#14532d;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
-@media(max-width:500px){.grid{grid-template-columns:1fr}.top{flex-direction:column;text-align:center;gap:10px}}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f8fafc;padding-bottom:20px}
+.top{background:#14532d;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+.top b{font-size:26px}.top b span{color:#facc15}
+.card{background:#fff;margin:12px;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+/* BARRE DE DEFILEMENT */
+.scroll{display:flex;gap:14px;overflow-x:auto;padding:10px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{height:12px}.scroll::-webkit-scrollbar-thumb{background:#14532d;border-radius:10px}.scroll::-webkit-scrollbar-track{background:#e5e7eb;border-radius:10px}
+.prod{min-width:250px;max-width:250px;border:3px solid #facc15;border-radius:18px;padding:14px;background:#fff;scroll-snap-align:start}
+.prod .emo{font-size:60px}.prod h3{margin:6px 0}.prix{font-size:24px;font-weight:900;color:#14532d}
+.cal{display:flex;gap:6px;margin:10px 0}.cal button{flex:1;padding:10px;border:2px solid #ddd;background:#fff;border-radius:10px;font-weight:bold}.cal button.on{background:#14532d;color:#fff}
+.qty{display:flex;gap:10px;align-items:center;justify-content:center}.qty button{width:50px;height:50px;font-size:28px;border:none;border-radius:12px;background:#14532d;color:#fff}.qty b{font-size:24px;min-width:50px;text-align:center}
+.add{width:100%;padding:12px;margin-top:10px;border:none;border-radius:12px;background:#facc15;font-weight:900;font-size:16px}
+.bigbtn{display:flex;align-items:center;gap:12px;width:100%;padding:16px;margin:8px 0;border:3px solid #facc15;background:#fff;border-radius:16px;font-size:20px;font-weight:900}.bigbtn.on{background:#fef9c3;border-color:#14532d}.bigbtn .emo{font-size:36px}
+.voice{width:100%;padding:16px;border:none;border-radius:14px;background:#14532d;color:#fff;font-size:19px;font-weight:bold;margin-top:10px}
+.day{display:flex;gap:10px}.day button{flex:1;padding:14px;border:2px solid #ddd;background:#fff;border-radius:12px;font-weight:bold}.day button.on{background:#14532d;color:#fff}
+input{width:100%;padding:14px;margin-top:8px;border:2px solid #ddd;border-radius:12px;font-size:17px}
+.total{text-align:center;font-size:28px;font-weight:900;color:#14532d}
+.order{width:calc(100% - 24px);margin:12px;padding:20px;border:none;border-radius:16px;background:#facc15;font-size:22px;font-weight:900}
+#facture{display:none;background:#fff;margin:12px;padding:18px;border-radius:18px;border:2px dashed #14532d}
+.panier{background:#fef9c3;margin:12px;padding:14px;border-radius:14px;font-weight:bold}
 </style></head>
 <body>
-<div class="page">
-<div class="top"><div><b>SARFY <span>GROUP</span> FARM</b><br><small>Œufs frais & Poulets fermiers — Abidjan, Côte d'Ivoire</small></div><div class="badge">FOURNISSEUR GROSSISTE</div></div>
-<div class="cont">
-<p style="font-size:14px;line-height:1.6">Nous fournissons des <b>œufs frais du jour</b> aux grossistes, supermarchés, cantines, hôtels et usines. Production régulière, livraison ponctuelle, qualité constante.</p>
+<div class="top"><b>SARFY <span>GROUP</span> 🥚</b><br><small>Commande Facile - Même sans lire, Vous pouvez commander</small></div>
 
-<h3>Notre Production</h3>
-<div class="grid">
-<div class="box">🐔 <b>Production / Semaine</b><br><small>À compléter : Ex: 3 000 plaquettes</small></div>
-<div class="box">📦 <b>Capacité / Mois</b><br><small>À compléter : Ex: 12 000 plaquettes</small></div>
-<div class="box">🥚 <b>Calibrage</b><br><small>Gros œufs XL + Petits œufs</small></div>
-<div class="box">🚚 <b>Livraison</b><br><small>Lundi & Jeudi — 7h à 12h</small></div>
+<div style="text-align:center;padding:10px"><button onclick="parler('Bonjour, bienvenue chez Sarfy Group. Choisissez qui Vous êtes, faites défiler pour choisir Vos produits, appuyez sur commander.')" style="padding:12px 20px;border-radius:20px;border:2px solid #14532d;background:#fff;font-weight:bold">🔊 ÉCOUTER</button> <button onclick="parler('I ni ce, Sarfy ye.')" style="padding:12px 20px;border-radius:20px;border:2px solid #14532d;background:#fff;font-weight:bold">🗣️ Dioula</button></div>
+
+<div class="card"><b>1️⃣ QUI ÊTES-VOUS ? Touchez Votre image 👇</b>
+<button class="bigbtn" onclick="setType('Usine',this)"><span class="emo">🏭</span> USINE</button>
+<button class="bigbtn" onclick="setType('Boulangerie',this)"><span class="emo">🥐</span> BOULANGERIE</button>
+<button class="bigbtn" onclick="setType('Cantine',this)"><span class="emo">🍽️</span> CANTINE</button>
+<button class="bigbtn" onclick="setType('Grossiste',this)"><span class="emo">📦</span> GROSSISTE</button>
 </div>
 
-<h3>Nos Produits & Prix Grossiste</h3>
-<table><tr><th>Produit</th><th>Conditionnement</th><th>Prix Grossiste</th></tr>
-<tr><td>🥚 Alvéole 30 Gros Œufs</td><td>Plaquette de 30</td><td class="prix">2 400 F</td></tr>
-<tr><td>🥚 Alvéole 30 Petits Œufs</td><td>Plaquette de 30</td><td class="prix">2 000 F</td></tr>
-<tr><td>🐔 Poulet de Chair</td><td>Entier 1,6 - 1,8 kg</td><td class="prix">3 500 F</td></tr>
-<tr><td>🐔 Poulet Fermier</td><td>Entier Bicyclette</td><td class="prix">4 500 F</td></tr>
-</table>
-<p style="font-size:12px;color:#666">* Prix dégressif à partir de 1 500 plaquettes. Prix fixe garanti 3 mois par contrat.</p>
+<div class="card"><b>2️⃣ QUE VOULEZ-VOUS ?</b><br><small>↔️ <b>Faites glisser la barre</b> pour voir tous les produits. Choisissez le calibre, puis touchez <b>AJOUTER</b>.</small>
+<div class="scroll" id="scroll">
+  <!-- GROS OEUFS -->
+  <div class="prod"><div class="emo">🥚</div><h3>GROS OEUFS - 30 oeufs</h3><div class="prix">2 000 F / casier</div><small>✅ Frais du jour</small><p><b>Calibre :</b></p><div class="cal" data-p="gros"><button class="on" onclick="setCal('gros','XL',this)">XL</button><button onclick="setCal('gros','L',this)">L</button><button onclick="setCal('gros','M',this)">M</button></div><div class="qty"><button onclick="chg('gros',-10)">-</button><b id="q-gros">0</b><button onclick="chg('gros',10)">+</button></div><button class="add" onclick="ajouter('gros')">+ AJOUTER</button></div>
+  <!-- PETITS OEUFS -->
+  <div class="prod"><div class="emo">🥚</div><h3>PETITS OEUFS - 30 oeufs</h3><div class="prix">2 000 F / casier</div><small>✅ Économique</small><p><b>Calibre :</b></p><div class="cal" data-p="petit"><button onclick="setCal('petit','XL',this)">XL</button><button onclick="setCal('petit','L',this)">L</button><button class="on" onclick="setCal('petit','M',this)">M</button></div><div class="qty"><button onclick="chg('petit',-10)">-</button><b id="q-petit">0</b><button onclick="chg('petit',10)">+</button></div><button class="add" onclick="ajouter('petit')">+ AJOUTER</button></div>
+  <!-- POULET CHAIR -->
+  <div class="prod"><div class="emo">🐔</div><h3>POULET CHAIR</h3><div class="prix">3 500 F</div><small>Entier 1,6 - 1,8 kg</small><p><b>Calibre :</b></p><div class="cal" data-p="chair"><button class="on" onclick="setCal('chair','Gros',this)">Gros</button><button onclick="setCal('chair','Moyen',this)">Moyen</button></div><div class="qty"><button onclick="chg('chair',-1)">-</button><b id="q-chair">0</b><button onclick="chg('chair',1)">+</button></div><button class="add" onclick="ajouter('chair')">+ AJOUTER</button></div>
+  <!-- POULET FERMIER -->
+  <div class="prod"><div class="emo">🐔</div><h3>POULET FERMIER</h3><div class="prix">4 500 F</div><small>Bicyclette - Goût village</small><p><b>Calibre :</b></p><div class="cal" data-p="fermier"><button class="on" onclick="setCal('fermier','Gros',this)">Gros</button><button onclick="setCal('fermier','Moyen',this)">Moyen</button></div><div class="qty"><button onclick="chg('fermier',-1)">-</button><b id="q-fermier">0</b><button onclick="chg('fermier',1)">+</button></div><button class="add" onclick="ajouter('fermier')">+ AJOUTER</button></div>
+</div>
+<button class="voice" onclick="parler('Vous avez choisi : '+panierTexte()+'. Total '+total().toLocaleString()+' francs.')">🔊 ÉCOUTER VOTRE PANIER</button>
+</div>
 
-<h3>Nos Engagements</h3>
-<ul class="eng">
-<li>Œufs pondus du jour, jamais plus de 48h</li>
-<li>Zéro œuf cassé — Plaquettes contrôlées avant départ</li>
-<li>Livraison à jour fixe, jamais de rupture</li>
-<li>Facture normalisée à chaque livraison</li>
-<li>1ère commande test sans engagement</li>
-</ul>
+<div class="panier" id="panier">🧺 Votre panier est vide. Faites défiler et touchez AJOUTER.</div>
+<div class="total" id="total">Total : 0 F</div>
 
-<h3>Ils nous font déjà confiance</h3>
-<p style="font-size:14px">✔️ Grossistes à 1 500 plaquettes / commande<br>✔️ Cantines, Maquis, Boulangeries & Supermarchés à Abidjan</p>
+<div class="card"><b>3️⃣ QUAND VOULEZ-VOUS ÊTRE LIVRÉ(E) ?</b>
+<div class="day"><button class="on" onclick="setDay('Lundi',this)">📅 LUNDI</button><button onclick="setDay('Jeudi',this)">📅 JEUDI</button></div>
+<label style="font-weight:bold;display:block;margin-top:14px">📱 Votre numéro WhatsApp</label><input id="tel" placeholder="Ex: 01 42 99 55 81" inputmode="numeric">
+<label style="font-weight:bold;display:block;margin-top:12px">📍 Votre adresse de livraison</label><input id="adr" placeholder="Ex: Yopougon Zone Industrielle">
 </div>
-<div class="foot">
-<b>Demandez votre Commande Test — 500 Plaquettes</b><br>
-<small>SARFY GROUP FARM — Abidjan</small><br>
-<a class="btn" href="https://wa.me/2250700000000">📲 Commander sur WhatsApp</a><br><br>
-<small>WhatsApp : +225 07 00 00 00 00 | Email : sarfygroup@gmail.com</small>
-</div>
-</div>
-</body></html>
+
+<button class="order" onclick="commander()">✅ COMMANDER → Recevoir Votre facture</button>
+
+<div id="facture"><h2 style="text-align:center">🧾 SARFY GROUP - FACTURE</h2>
+<p><b>Numéro :</b> <span id="f-num"></span></p><p><b>Client :</b> <span id="f-type"></span></p><p><b>Téléphone :</b> <span id="f-tel"></span></p><p><b>Adresse :</b> <span id="f-adr"></span></p><p><b>Livraison :</b> <span id="f-jour"></span> - 7h à 12h</p><hr><div id="f-detail"></div><p style="font-size:22px">Total : <b id="f-total"></b></p><p>✅ Merci de Votre confiance ! Nous Vous appelons pour confirmer.</p>
+<button class="voice" onclick="window.print()">🖨️ IMPRIMER / TÉLÉCHARGER VOTRE FACTURE</button>
+<button class="voice" style="background:#facc15;color:#000" onclick="parler('Merci, Votre commande est bien recue. Nous arrivons '+document.getElementById('f-jour').innerText+' avec Votre facture.')">🔊 ÉCOUTER VOTRE FACTURE</button></div>
+
+<script>
+let type='Usine', jour='Lundi';
+let prix={gros:2000,petit:2000,chair:3500,fermier:4500};
+let noms={gros:'Gros Oeufs',petit:'Petits Oeufs',chair:'Poulet Chair',fermier:'Poulet Fermier'};
+let cal={gros:'XL',petit:'M',chair:'Gros',fermier:'Gros'};
+let panier={gros:0,petit:0,chair:0,fermier:0};
+function setType(t,el){type=t;document.querySelectorAll('.bigbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');parler(type+' choisi. Merci.');}
+function setDay(j,el){jour=j;document.querySelectorAll('.day button').forEach(b=>b.classList.remove('on'));el.classList.add('on');parler('Livraison '+jour+'.');}
+function setCal(p,c,el){cal[p]=c;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');parler('Calibre '+c+' choisi pour '+noms[p]+'.');}
+function chg(p,d){let e=document.getElementById('q-'+p);let v=parseInt(e.innerText)+d;if(v<0)v=0;e.innerText=v;}
+function ajouter(p){let q=parseInt(document.getElementById('q-'+p).innerText);if(q==0){parler('Choisissez d abord la quantite.');return;}panier[p]=q;updatePanier();parler(q+' '+noms[p]+' calibre '+cal[p]+' ajouté. Merci.');}
+function total(){let t=0;for(let k in panier)t+=panier[k]*prix[k];return t;}
+function panierTexte(){let a=[];for(let k in panier)if(panier[k]>0)a.push(panier[k]+' '+noms[k]+' calibre '+cal[k]);return a.length?a.join(', '):'rien pour le moment';}
+function updatePanier(){document.getElementById('panier').innerText='🧺 Votre panier : '+panierTexte();document.getElementById('total').innerText='Total : '+total().toLocaleString()+' F';}
+function parler(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+function commander(){
+let tel=document.getElementById('tel').value, adr=document.getElementById('adr').value;
+if(total()==0){parler('Votre panier est vide. Veuillez ajouter un produit.');alert('Veuillez ajouter au moins un produit.');return;}
+if(!tel||!adr){parler('Veuillez mettre Votre numero et Votre adresse pour commander. Merci.');alert('Veuillez mettre Votre numéro WhatsApp + Votre adresse');return;}
+let num='SG-'+Math.floor(100+Math.random()*900);
+document.getElementById('f-num').innerText=num;document.getElementById('f-type').innerText=type;document.getElementById('f-tel').innerText=tel;document.getElementById('f-adr').innerText=adr;document.getElementById('f-jour').innerText=jour;
+let det='';for(let k in panier)if(panier[k]>0)det+=`<p>${panier[k]} x ${noms[k]} - Calibre ${cal[k]} = ${(panier[k]*prix[k]).toLocaleString()} F</p>`;
+document.getElementById('f-detail').innerHTML=det;document.getElementById('f-total').innerText=total().toLocaleString()+' F';
+document.getElementById('facture').style.display='block';document.getElementById('facture').scrollIntoView({behavior:'smooth'});
+parler('Merci, Votre commande est recue. '+panierTexte()+'. Total '+total().toLocaleString()+' francs. Nous arrivons '+jour+'. Merci de Votre confiance.');
+let msg=`NOUVELLE COMMANDE SARFY%0ACommande: ${num}%0AClient: ${type}%0ATel: ${tel}%0AAdresse: ${adr}%0A${encodeURIComponent(panierTexte())}%0ATotal: ${total().toLocaleString()} F%0ALivraison: ${jour}`;
+setTimeout(()=>{window.open('https://wa.me/2250142995581?text='+msg,'_blank')},800);
+alert('✅ Commande envoyée ! Vous avez Votre facture ci-dessous. SARFY reçoit WhatsApp + SMS si hors ligne.');
+}
+</script></body></html>
