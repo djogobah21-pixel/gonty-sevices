@@ -44,7 +44,6 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 .splashBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;text-align:center;max-height:92vh;overflow-y:auto}
 .splashBox input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:16px;text-align:center;color:#111}
 .splashBox input.left{text-align:left}
-.pin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pin button{padding:14px;font-size:20px;border-radius:12px;border:1px solid #ddd;background:#fff;font-weight:900;color:#111}
 .btnDark{background:#0a3d2a;color:#fff;width:100%;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:900;margin-top:10px;cursor:pointer}
 .btnGold2{background:#e8c873;color:#0a3d2a;width:100%;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:900;margin-top:8px;cursor:pointer}
 .tab{display:flex;gap:8px;margin:10px 0}
@@ -105,7 +104,7 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 <div class="nav"><div id="n1" class="active" onclick="show('accueil')"><b>🏠</b>Accueil</div><div id="n2" onclick="show('produits')"><b>▦</b>Produits</div><div id="n3" onclick="show('panier')"><b>🛒</b>Panier <span id="badge" style="background:#e8c873;padding:2px 6px;border-radius:10px;font-weight:900;color:#0a3d2a">0</span></div><div id="n4" onclick="show('compte')"><b>👤</b>Compte</div></div>
 <div id="overlay" class="overlay" onclick="if(event.target==this)closeProd()"><div class="sheet"><div class="closeBtn" onclick="closeProd()">✕</div><img id="mImg" src=""><div class="s-in"><h2 id="mTitle" style="margin:0"></h2><p id="mDesc" style="color:#555"></p><p id="mExtra" style="font-size:13px;background:#f9f5e8;padding:10px;border-radius:10px"></p><div style="text-align:center"><span class="price" id="mPrice" style="font-size:26px"></span></div><div class="qtyBig"><label>Qté :</label><input id="mQtyInput" type="number" inputmode="numeric" min="1" max="1000" value="1" oninput="chgModalInput(this.value)"></div><button class="btnDark" onclick="addModal()">🛒 Ajouter au Panier - <span id="mTotal"></span></button></div></div></div>
 
-<!-- ECRAN CONNEXION / INSCRIPTION COMME FACEBOOK -->
+<!-- ECRAN CONNEXION / INSCRIPTION COMME FACEBOOK - CLAVIER -->
 <div id="splash" class="splash"><div class="splashBox">
 <div style="font-size:50px">🌾</div><h1 style="color:#0a3d2a;margin:6px 0">SARFY GROUP FARM</h1><p style="color:#555" id="splashSub">Bienvenue ! Connectez-vous à votre compte</p>
 
@@ -113,9 +112,8 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 
 <!-- CONNEXION -->
 <div id="loginBox">
-<p style="text-align:left;font-weight:bold;color:#111">📱 Votre numéro WhatsApp</p><input id="telLogin" placeholder="07 00 00 00 00" maxlength="10">
-<p style="text-align:left;font-weight:bold;color:#111">🔒 Votre Code PIN (4 chiffres)</p><input id="pinLogin" placeholder="••••" maxlength="4" readonly>
-<div class="pin"><button onclick="pinAddLogin('1')">1</button><button onclick="pinAddLogin('2')">2</button><button onclick="pinAddLogin('3')">3</button><button onclick="pinAddLogin('4')">4</button><button onclick="pinAddLogin('5')">5</button><button onclick="pinAddLogin('6')">6</button><button onclick="pinAddLogin('7')">7</button><button onclick="pinAddLogin('8')">8</button><button onclick="pinAddLogin('9')">9</button><button onclick="pinDelLogin()">⌫</button><button onclick="pinAddLogin('0')">0</button><button onclick="pinClearLogin()">C</button></div>
+<p style="text-align:left;font-weight:bold;color:#111">📱 Votre numéro WhatsApp</p><input id="telLogin" type="tel" inputmode="numeric" placeholder="07 00 00 00 00" maxlength="10">
+<p style="text-align:left;font-weight:bold;color:#111">🔒 Votre Mot de passe</p><input id="pinLogin" type="password" inputmode="numeric" placeholder="••••" maxlength="4" autocomplete="current-password">
 <button class="btnDark" onclick="seConnecter()">🔑 SE CONNECTER</button>
 <button class="linkBtn" onclick="showForgot()">Mot de passe oublié ?</button>
 <p style="color:#888;font-size:13px;margin:14px 0 0">Vous n'avez pas encore de compte ?</p>
@@ -124,9 +122,8 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 
 <!-- CREATION -->
 <div id="registerBox" style="display:none">
-<p style="text-align:left;font-weight:bold;color:#111">📱 Votre numéro WhatsApp</p><input id="tel" placeholder="07 00 00 00 00" maxlength="10">
-<p style="text-align:left;font-weight:bold;color:#111">🔒 Choisissez un Code PIN (4 chiffres)</p><input id="pinInput" placeholder="••••" maxlength="4" readonly>
-<div class="pin"><button onclick="pinAdd('1')">1</button><button onclick="pinAdd('2')">2</button><button onclick="pinAdd('3')">3</button><button onclick="pinAdd('4')">4</button><button onclick="pinAdd('5')">5</button><button onclick="pinAdd('6')">6</button><button onclick="pinAdd('7')">7</button><button onclick="pinAdd('8')">8</button><button onclick="pinAdd('9')">9</button><button onclick="pinDel()">⌫</button><button onclick="pinAdd('0')">0</button><button onclick="pinClear()">C</button></div>
+<p style="text-align:left;font-weight:bold;color:#111">📱 Votre numéro WhatsApp</p><input id="tel" type="tel" inputmode="numeric" placeholder="07 00 00 00 00" maxlength="10">
+<p style="text-align:left;font-weight:bold;color:#111">🔒 Choisissez un Mot de passe (4 chiffres)</p><input id="pinInput" type="password" inputmode="numeric" placeholder="••••" maxlength="4" autocomplete="new-password">
 <p style="text-align:left;font-weight:bold;color:#111">👤 Votre Nom complet</p><input id="nomC" class="left" placeholder="Ex: Kouame Jean">
 <p style="text-align:left;font-weight:bold;color:#111">📍 Votre Quartier précis</p><input id="quartierC" class="left" placeholder="Ex: Angré, 8ème tranche, Villa 12">
 <p style="text-align:left;font-weight:bold;color:#111">🏠 Repère pour le livreur</p><input id="repereC" class="left" placeholder="Ex: Près de la pharmacie">
@@ -136,10 +133,9 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 
 <!-- MOT DE PASSE OUBLIE -->
 <div id="forgotBox" style="display:none">
-<p style="color:#111;font-weight:bold">🔑 Mot de passe oublié ?</p><p style="color:#555;font-size:13px">Mettez votre numéro, puis choisissez un nouveau PIN de 4 chiffres. Votre nouveau PIN va remplacer l'ancien.</p>
-<p style="text-align:left;font-weight:bold;color:#111">📱 Votre numéro WhatsApp</p><input id="telForgot" placeholder="07 00 00 00 00" maxlength="10">
-<p style="text-align:left;font-weight:bold;color:#111">🔒 Nouveau Code PIN (4 chiffres)</p><input id="pinForgot" placeholder="••••" maxlength="4" readonly>
-<div class="pin"><button onclick="pinAddForgot('1')">1</button><button onclick="pinAddForgot('2')">2</button><button onclick="pinAddForgot('3')">3</button><button onclick="pinAddForgot('4')">4</button><button onclick="pinAddForgot('5')">5</button><button onclick="pinAddForgot('6')">6</button><button onclick="pinAddForgot('7')">7</button><button onclick="pinAddForgot('8')">8</button><button onclick="pinAddForgot('9')">9</button><button onclick="pinDelForgot()">⌫</button><button onclick="pinAddForgot('0')">0</button><button onclick="pinClearForgot()">C</button></div>
+<p style="color:#111;font-weight:bold">🔑 Mot de passe oublié ?</p><p style="color:#555;font-size:13px">Mettez votre numéro, puis choisissez un nouveau mot de passe de 4 chiffres.</p>
+<p style="text-align:left;font-weight:bold;color:#111">📱 Votre numéro WhatsApp</p><input id="telForgot" type="tel" inputmode="numeric" placeholder="07 00 00 00 00" maxlength="10">
+<p style="text-align:left;font-weight:bold;color:#111">🔒 Nouveau Mot de passe (4 chiffres)</p><input id="pinForgot" type="password" inputmode="numeric" placeholder="••••" maxlength="4" autocomplete="new-password">
 <button class="btnDark" onclick="resetPin()">✅ CHANGER MON MOT DE PASSE</button>
 <button class="linkBtn" onclick="showLogin()">← Retour à la connexion</button>
 </div>
@@ -189,24 +185,14 @@ function chgModalInput(v){modalQty=Math.max(1,parseInt(v)||1);document.getElemen
 function addModal(){q[cur]+=modalQty;update();closeProd();show('panier')}
 function show(v){document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('active'));["accueilView","produitsView","panierView","compteView"].forEach(id=>document.getElementById(id).style.display="none");if(v=='accueil'){document.getElementById("accueilView").style.display="block";document.getElementById("n1").classList.add('active')}if(v=='produits'){document.getElementById("produitsView").style.display="block";document.getElementById("n2").classList.add('active')}if(v=='panier'){document.getElementById("panierView").style.display="block";document.getElementById("n3").classList.add('active')}if(v=='compte'){document.getElementById("compteView").style.display="block";document.getElementById("n4").classList.add('active');showCompte()}window.scrollTo(0,0)}
 
-// --- CONNEXION COMME FACEBOOK ---
+// --- CONNEXION COMME FACEBOOK - CLAVIER ---
 function showLogin(){document.getElementById("loginBox").style.display="block";document.getElementById("registerBox").style.display="none";document.getElementById("forgotBox").style.display="none";document.getElementById("tabLogin").classList.add("active");document.getElementById("tabRegister").classList.remove("active");document.getElementById("splashSub").innerText="Bienvenue ! Connectez-vous à votre compte";let last=localStorage.getItem("sarfy_last_tel");if(last)document.getElementById("telLogin").value=last}
 function showRegister(){document.getElementById("loginBox").style.display="none";document.getElementById("registerBox").style.display="block";document.getElementById("forgotBox").style.display="none";document.getElementById("tabLogin").classList.remove("active");document.getElementById("tabRegister").classList.add("active");document.getElementById("splashSub").innerText="Nouveau ? Créez votre compte en 1 minute"}
 function showForgot(){document.getElementById("loginBox").style.display="none";document.getElementById("registerBox").style.display="none";document.getElementById("forgotBox").style.display="block";document.getElementById("tabLogin").classList.remove("active");document.getElementById("tabRegister").classList.remove("active");document.getElementById("splashSub").innerText="Récupérez votre compte";let last=localStorage.getItem("sarfy_last_tel");if(last)document.getElementById("telForgot").value=last}
 
-function pinAdd(d){let e=document.getElementById("pinInput");if(e.value.length<4)e.value+=d}
-function pinDel(){let e=document.getElementById("pinInput");e.value=e.value.slice(0,-1)}
-function pinClear(){document.getElementById("pinInput").value=""}
-function pinAddLogin(d){let e=document.getElementById("pinLogin");if(e.value.length<4)e.value+=d}
-function pinDelLogin(){let e=document.getElementById("pinLogin");e.value=e.value.slice(0,-1)}
-function pinClearLogin(){document.getElementById("pinLogin").value=""}
-function pinAddForgot(d){let e=document.getElementById("pinForgot");if(e.value.length<4)e.value+=d}
-function pinDelForgot(){let e=document.getElementById("pinForgot");e.value=e.value.slice(0,-1)}
-function pinClearForgot(){document.getElementById("pinForgot").value=""}
-
-function creerCompte(){let tel=document.getElementById("tel").value,pin=document.getElementById("pinInput").value,nom=document.getElementById("nomC").value,quartier=document.getElementById("quartierC").value,repere=document.getElementById("repereC").value;if(tel.length<10||pin.length!=4||!nom){alert("Mettez Numéro 10 chiffres + PIN 4 chiffres + Nom");return}if(localStorage.getItem("sarfy_"+tel)){alert("Ce numéro a déjà un compte ! Connectez-vous.");showLogin();document.getElementById("telLogin").value=tel;return}localStorage.setItem("sarfy_"+tel,JSON.stringify({tel,pin,nom,quartier,repere}));localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";alert("Bienvenue "+nom+" ! Votre compte est créé.");showCompte()}
-function seConnecter(){let tel=document.getElementById("telLogin").value,pin=document.getElementById("pinLogin").value;if(tel.length<10||pin.length!=4){alert("Mettez votre numéro + votre PIN de 4 chiffres");return}let data=localStorage.getItem("sarfy_"+tel);if(!data){alert("Aucun compte avec ce numéro. Créez un compte d'abord.");showRegister();document.getElementById("tel").value=tel;return}let u=JSON.parse(data);if(u.pin!==pin){alert("PIN incorrect ! Cliquez sur Mot de passe oublié ? si vous avez oublié.");return}localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";alert("Bon retour "+u.nom+" !");showCompte()}
-function resetPin(){let tel=document.getElementById("telForgot").value,pin=document.getElementById("pinForgot").value;if(tel.length<10||pin.length!=4){alert("Mettez votre numéro + un nouveau PIN de 4 chiffres");return}let data=localStorage.getItem("sarfy_"+tel);if(!data){alert("Aucun compte avec ce numéro. Créez un compte.");showRegister();return}let u=JSON.parse(data);u.pin=pin;localStorage.setItem("sarfy_"+tel,JSON.stringify(u));alert("Votre nouveau PIN est enregistré ! Connectez-vous maintenant avec "+pin);document.getElementById("pinLogin").value="";document.getElementById("telLogin").value=tel;showLogin()}
+function creerCompte(){let tel=document.getElementById("tel").value,pin=document.getElementById("pinInput").value,nom=document.getElementById("nomC").value,quartier=document.getElementById("quartierC").value,repere=document.getElementById("repereC").value;if(tel.length<10||pin.length!=4||!nom){alert("Mettez Numéro 10 chiffres + Mot de passe 4 chiffres + Nom");return}if(localStorage.getItem("sarfy_"+tel)){alert("Ce numéro a déjà un compte ! Connectez-vous.");showLogin();document.getElementById("telLogin").value=tel;return}localStorage.setItem("sarfy_"+tel,JSON.stringify({tel,pin,nom,quartier,repere}));localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";alert("Bienvenue "+nom+" ! Votre compte est créé.");showCompte()}
+function seConnecter(){let tel=document.getElementById("telLogin").value,pin=document.getElementById("pinLogin").value;if(tel.length<10||pin.length!=4){alert("Mettez votre numéro + votre mot de passe de 4 chiffres");return}let data=localStorage.getItem("sarfy_"+tel);if(!data){alert("Aucun compte avec ce numéro. Créez un compte d'abord.");showRegister();document.getElementById("tel").value=tel;return}let u=JSON.parse(data);if(u.pin!==pin){alert("Mot de passe incorrect ! Cliquez sur Mot de passe oublié ? si vous avez oublié.");return}localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";alert("Bon retour "+u.nom+" !");showCompte()}
+function resetPin(){let tel=document.getElementById("telForgot").value,pin=document.getElementById("pinForgot").value;if(tel.length<10||pin.length!=4){alert("Mettez votre numéro + un nouveau mot de passe de 4 chiffres");return}let data=localStorage.getItem("sarfy_"+tel);if(!data){alert("Aucun compte avec ce numéro. Créez un compte.");showRegister();return}let u=JSON.parse(data);u.pin=pin;localStorage.setItem("sarfy_"+tel,JSON.stringify(u));alert("Votre nouveau mot de passe est enregistré ! Connectez-vous maintenant.");document.getElementById("pinLogin").value="";document.getElementById("telLogin").value=tel;showLogin()}
 function showCompte(){let tel=localStorage.getItem("sarfy_session");if(!tel){document.getElementById("compteInfo").innerHTML="Pas encore de compte";return}let u=JSON.parse(localStorage.getItem("sarfy_"+tel));document.getElementById("compteInfo").innerHTML="<div style='font-size:60px'>👤</div><h3>Bonjour "+u.nom+"</h3><p>📱 "+u.tel+"<br>📍 "+(u.quartier||"")+"<br>🏠 "+(u.repere||"")+"<br>✅ Compte vérifié SARFY</p>"}
 function deconnecter(){let last=localStorage.getItem("sarfy_session");if(last)localStorage.setItem("sarfy_last_tel",last);localStorage.removeItem("sarfy_session");document.getElementById("pinLogin").value="";showLogin();document.getElementById("splash").style.display="flex";show('accueil')}
 function resetTout(){localStorage.clear();location.reload()}
@@ -214,4 +200,4 @@ function commander(){let tel=localStorage.getItem("sarfy_session");if(!tel){show
 window.onload=function(){renderGrid();update();let sess=localStorage.getItem("sarfy_session");if(sess&&localStorage.getItem("sarfy_"+sess)){document.getElementById("splash").style.display="none"}else{document.getElementById("splash").style.display="flex";showLogin()}};
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                   </html>
+</html>
