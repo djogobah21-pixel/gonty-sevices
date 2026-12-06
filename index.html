@@ -38,13 +38,9 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 .payDetail img{width:42px;height:42px;object-fit:contain;vertical-align:middle;border-radius:50%}
 .btnGold{background:#e8c873;color:#0a3d2a;width:100%;border:none;padding:14px;border-radius:12px;font-size:19px;font-weight:900;margin-top:6px;cursor:pointer}
 .total{background:#0a3d2a;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:900;margin-top:10px;border:1px solid #e8c873}
-
-/* ===== BARRE DU BAS REMONTEE - NE TOUCHE PLUS LES BOUTONS DU TELEPHONE ===== */
 .nav{position:fixed;bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border:1px solid #eee;border-radius:22px;padding:12px 0 12px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 .nav div{text-align:center;font-size:12px;color:#888;cursor:pointer;padding:4px 0}.nav div b{font-size:22px;display:block}.nav div.active{color:#c9a227;font-weight:bold}
 .navSpacer{height:95px}
-
-/* ===== PAGE CONNEXION COMME FACEBOOK ===== */
 .splash{position:fixed;inset:0;background:#f0f2f5!important;z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:0;overflow-y:auto}
 .splashBox{background:#f0f2f5!important;width:100%;max-width:480px;min-height:100vh;padding:28px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .logoCircle{width:72px;height:72px;border-radius:50%;background:#0a3d2a;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 6px 20px rgba(10,61,42,.25);border:3px solid #e8c873;margin-top:22px;overflow:hidden}
@@ -74,6 +70,24 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 .cat{display:flex;gap:8px;overflow-x:auto;padding:4px 0;margin-bottom:8px}
 .cat button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:bold;color:#111}
 .cat button.active{background:#0a3d2a;color:#fff}
+
+/* ===== 3. COORDONNEES DU CLIENT - COMME TA PHOTO ===== */
+.coordCard{background:#fff;color:#111;border-radius:18px;padding:16px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.coordHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.coordHead h3{margin:0;color:#111;font-size:18px}
+.badgeFact{background:#d9f5d0;color:#0a7a2e;font-size:12px;font-weight:900;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.coordDesc{color:#666;font-size:13px;line-height:1.5;margin:8px 0 14px}
+.coordGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.coordGrid label{font-size:13px;font-weight:900;color:#111;display:block;margin-bottom:6px}
+.coordGrid label i{color:#e00;font-style:normal}
+.coordGrid input{width:100%;padding:13px 14px;border:1px solid #e5e5e5;border-radius:14px;font-size:14px;background:#fff;color:#111;outline:none}
+.coordGrid input:focus{border-color:#0a3d2a}
+.coordFull{margin-top:12px}
+.coordFull label{font-size:13px;font-weight:900;color:#111;display:block;margin-bottom:6px}
+.coordFull label i{color:#e00;font-style:normal}
+.coordFull input,.coordFull select{width:100%;padding:13px 14px;border:1px solid #e5e5e5;border-radius:14px;font-size:14px;background:#fff;color:#111;outline:none;margin-bottom:10px}
+.coordFull input:focus,.coordFull select:focus{border-color:#0a3d2a}
+@media(max-width:400px){.coordGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -83,6 +97,30 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 <div class="wrap"><h2>Produits Frais Disponibles</h2>
 <div class="cat"><button class="active" onclick="filterCat('tout',this)">Tout</button><button onclick="filterCat('oeufs',this)">🥚 Oeufs</button><button onclick="filterCat('poulet',this)">🍗 Poulets</button><button onclick="filterCat('poussin',this)">🐣 Poussins</button><button onclick="filterCat('pondeuse',this)">🐔 Pondeuses</button></div>
 <div class="grid" id="gridProd"></div>
+
+<!-- 3. COORDONNEES DU CLIENT -->
+<div class="coordCard">
+<div class="coordHead"><h3>3. Coordonnées du client</h3><span class="badgeFact">Facturation</span></div>
+<p class="coordDesc">Renseignez vos informations pour l'édition de la facture officielle <b>SARFY GROUP FARM</b> et la livraison.</p>
+<div class="coordGrid">
+<div><label>Nom complet <i>*</i></label><input id="nomClient" placeholder="Ex. Kouassi Jean-Marc"></div>
+<div><label>Contact WhatsApp <i>*</i></label><input id="telClient" type="tel" inputmode="numeric" placeholder="Ex. +225 07 00 00 00 00" maxlength="14"></div>
+</div>
+<div class="coordFull">
+<label>Adresse de livraison <i>*</i></label>
+<input id="adresseClient" placeholder="Ex. Cocody Angré, 8e Tranche">
+<label>Commune</label>
+<select id="commune"><option>Cocody</option><option>Plateau</option><option>Yopougon</option><option>Adjamé</option><option>Marcory</option><option>Abobo</option><option>Koumassi</option><option>Autre</option></select>
+<label>📍 Quartier précis *</label>
+<input id="quartier" placeholder="Ex: Angré, 8ème tranche, Rue des Jardins, Villa 12">
+<label>🏠 Repère / Indication livreur</label>
+<input id="repere" placeholder="Ex: Près de la pharmacie, Immeuble jaune, 2ème étage">
+<label>📅 Date de livraison</label>
+<input id="date" type="date">
+</div>
+<p style="font-size:13px;background:#e6f5d6;padding:10px;border-radius:10px;color:#0a3d2a;font-weight:bold;text-align:center;margin:6px 0 0">🛵 Livraison possible partout en Côte d’Ivoire</p>
+</div>
+
 <div class="payBox"><h3>🔒 Choisissez votre mode de paiement</h3><p style="font-size:13px">Touchez le logo pour choisir :</p>
 <div class="payBtn">
 <button id="btnWave" onclick="choisirPaiement('Wave')"><img src="wave.jpg" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Wave_logo.png'">Wave</button>
@@ -93,15 +131,6 @@ h2{color:#0a3d2a;font-size:24px;margin:18px 4px 12px}
 <div id="payOrange" class="payDetail"><img src="orange.png" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/8/8f/Orange_Money_logo.png'"> <b>Orange Money</b><br>Envoyez à : <b>0700972929 - SARFY GROUP FARM</b><br>Après paiement, gardez le SMS de confirmation.</div>
 <div id="payEspece" class="payDetail show">💵 <b>Espèce à la livraison</b><br>Vous payez quand le livreur arrive chez vous.<br>Préparez la monnaie exacte.</div>
 <p id="payChoisi" style="text-align:center;font-weight:900;color:#e8c873;margin:10px 0 0">✅ Paiement choisi : Espèce à la livraison</p>
-<label>Commune</label>
-<select id="commune"><option>Cocody</option><option>Plateau</option><option>Yopougon</option><option>Adjamé</option><option>Marcory</option><option>Abobo</option><option>Koumassi</option><option>Autre</option></select>
-<label>📍 Quartier précis *</label>
-<input id="quartier" placeholder="Ex: Angré, 8ème tranche, Rue des Jardins, Villa 12">
-<label>🏠 Repère / Indication livreur</label>
-<input id="repere" placeholder="Ex: Près de la pharmacie, Immeuble jaune, 2ème étage">
-<label>📅 Date de livraison</label>
-<input id="date" type="date">
-<p style="font-size:13px;background:#e6f5d6;padding:10px;border-radius:10px;color:#0a3d2a;font-weight:bold;text-align:center;margin:12px 0 0">🛵 Livraison possible partout en Côte d’Ivoire</p>
 <div class="total">QUANTITÉ TOTALE : <span id="totalQty">0</span> articles<br>TOTAL À PAYER : <span id="total">0</span> FCFA<br><small style="font-weight:400">Paiement : <span id="payTotal">Espèce à la livraison</span></small></div>
 <button class="btnGold" onclick="commander()">🛒 Commander maintenant</button>
 </div>
@@ -191,15 +220,16 @@ function closeProd(){document.getElementById("overlay").classList.remove("open")
 function chgModalInput(v){modalQty=Math.max(1,parseInt(v)||1);document.getElementById("mTotal").innerText=(modalQty*PRODUCTS[cur].prix).toLocaleString("fr-FR")+" FCFA"}
 function addModal(){q[cur]+=modalQty;update();closeProd();show('panier')}
 function show(v){document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('active'));["accueilView","produitsView","panierView","compteView"].forEach(id=>document.getElementById(id).style.display="none");if(v=='accueil'){document.getElementById("accueilView").style.display="block";document.getElementById("n1").classList.add('active')}if(v=='produits'){document.getElementById("produitsView").style.display="block";document.getElementById("n2").classList.add('active')}if(v=='panier'){document.getElementById("panierView").style.display="block";document.getElementById("n3").classList.add('active')}if(v=='compte'){document.getElementById("compteView").style.display="block";document.getElementById("n4").classList.add('active');showCompte()}window.scrollTo(0,0)}
+function fillCoordFromAccount(){let tel=localStorage.getItem("sarfy_session");if(!tel)return;let d=localStorage.getItem("sarfy_"+tel);if(!d)return;let u=JSON.parse(d);if(u.nom)document.getElementById("nomClient").value=u.nom;if(u.tel)document.getElementById("telClient").value=u.tel;if(u.quartier){document.getElementById("adresseClient").value=u.quartier;document.getElementById("quartier").value=u.quartier}if(u.repere)document.getElementById("repere").value=u.repere}
 function showLogin(){document.getElementById("loginBox").style.display="block";document.getElementById("registerBox").style.display="none";document.getElementById("forgotBox").style.display="none";document.getElementById("splashSub").innerText="Se connecter à Sarfy";let last=localStorage.getItem("sarfy_last_tel");if(last)document.getElementById("telLogin").value=last}
 function showRegister(){document.getElementById("loginBox").style.display="none";document.getElementById("registerBox").style.display="block";document.getElementById("forgotBox").style.display="none";document.getElementById("splashSub").innerText="Se connecter à Sarfy"}
 function showForgot(){document.getElementById("loginBox").style.display="none";document.getElementById("registerBox").style.display="none";document.getElementById("forgotBox").style.display="block";document.getElementById("splashSub").innerText="Se connecter à Sarfy";let last=localStorage.getItem("sarfy_last_tel");if(last)document.getElementById("telForgot").value=last}
-function creerCompte(){let tel=document.getElementById("tel").value,pin=document.getElementById("pinInput").value,nom=document.getElementById("nomC").value,quartier=document.getElementById("quartierC").value,repere=document.getElementById("repereC").value;if(tel.length<10||pin.length!=4||!nom){alert("Mettez Numéro 10 chiffres + Mot de passe 4 chiffres + Nom");return}if(localStorage.getItem("sarfy_"+tel)){alert("Ce numéro a déjà un compte ! Connectez-vous.");showLogin();document.getElementById("telLogin").value=tel;return}localStorage.setItem("sarfy_"+tel,JSON.stringify({tel,pin,nom,quartier,repere}));localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";document.body.style.overflow="";alert("Bienvenue "+nom+" ! Votre compte est créé.");showCompte()}
-function seConnecter(){let tel=document.getElementById("telLogin").value,pin=document.getElementById("pinLogin").value;if(tel.length<10||pin.length!=4){alert("Mettez votre numéro + votre mot de passe de 4 chiffres");return}let data=localStorage.getItem("sarfy_"+tel);if(!data){alert("Aucun compte avec ce numéro. Créez un compte d'abord.");showRegister();document.getElementById("tel").value=tel;return}let u=JSON.parse(data);if(u.pin!==pin){alert("Mot de passe incorrect ! Cliquez sur Mot de passe oublié ? si vous avez oublié.");return}localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";document.body.style.overflow="";alert("Bon retour "+u.nom+" !");showCompte()}
+function creerCompte(){let tel=document.getElementById("tel").value,pin=document.getElementById("pinInput").value,nom=document.getElementById("nomC").value,quartier=document.getElementById("quartierC").value,repere=document.getElementById("repereC").value;if(tel.length<10||pin.length!=4||!nom){alert("Mettez Numéro 10 chiffres + Mot de passe 4 chiffres + Nom");return}if(localStorage.getItem("sarfy_"+tel)){alert("Ce numéro a déjà un compte ! Connectez-vous.");showLogin();document.getElementById("telLogin").value=tel;return}localStorage.setItem("sarfy_"+tel,JSON.stringify({tel,pin,nom,quartier,repere}));localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";document.body.style.overflow="";alert("Bienvenue "+nom+" ! Votre compte est créé.");fillCoordFromAccount();showCompte()}
+function seConnecter(){let tel=document.getElementById("telLogin").value,pin=document.getElementById("pinLogin").value;if(tel.length<10||pin.length!=4){alert("Mettez votre numéro + votre mot de passe de 4 chiffres");return}let data=localStorage.getItem("sarfy_"+tel);if(!data){alert("Aucun compte avec ce numéro. Créez un compte d'abord.");showRegister();document.getElementById("tel").value=tel;return}let u=JSON.parse(data);if(u.pin!==pin){alert("Mot de passe incorrect ! Cliquez sur Mot de passe oublié ? si vous avez oublié.");return}localStorage.setItem("sarfy_session",tel);localStorage.setItem("sarfy_last_tel",tel);document.getElementById("splash").style.display="none";document.body.style.overflow="";alert("Bon retour "+u.nom+" !");fillCoordFromAccount();showCompte()}
 function resetPin(){let tel=document.getElementById("telForgot").value,pin=document.getElementById("pinForgot").value;if(tel.length<10||pin.length!=4){alert("Mettez votre numéro + un nouveau mot de passe de 4 chiffres");return}let data=localStorage.getItem("sarfy_"+tel);if(!data){alert("Aucun compte avec ce numéro. Créez un compte.");showRegister();return}let u=JSON.parse(data);u.pin=pin;localStorage.setItem("sarfy_"+tel,JSON.stringify(u));alert("Votre nouveau mot de passe est enregistré ! Connectez-vous maintenant.");document.getElementById("pinLogin").value="";document.getElementById("telLogin").value=tel;showLogin()}
 function showCompte(){let tel=localStorage.getItem("sarfy_session");if(!tel){document.getElementById("compteInfo").innerHTML="Pas encore de compte";return}let u=JSON.parse(localStorage.getItem("sarfy_"+tel));document.getElementById("compteInfo").innerHTML="<div style='font-size:60px'>👤</div><h3>Bonjour "+u.nom+"</h3><p>📱 "+u.tel+"<br>📍 "+(u.quartier||"")+"<br>🏠 "+(u.repere||"")+"<br>✅ Compte vérifié SARFY</p>"}
 function deconnecter(){let last=localStorage.getItem("sarfy_session");if(last)localStorage.setItem("sarfy_last_tel",last);localStorage.removeItem("sarfy_session");document.getElementById("pinLogin").value="";showLogin();document.getElementById("splash").style.display="flex";document.body.style.overflow="hidden";show('accueil')}
-function commander(){let tel=localStorage.getItem("sarfy_session");if(!tel){showLogin();document.getElementById("splash").style.display="flex";alert("Connectez-vous à votre compte d'abord !");return}let u=JSON.parse(localStorage.getItem("sarfy_"+tel));let com=document.getElementById("commune").value;let quartier=document.getElementById("quartier").value||u.quartier||"";let repere=document.getElementById("repere").value||u.repere||"";let dat=document.getElementById("date").value||"";if(!quartier){alert("Mettez votre Quartier précis, ex: Angré 8ème tranche");return}let t=0,lines="",detail="",totalQ=0;for(let k in q)if(q[k]>0){let pr=PRODUCTS[k];let st=q[k]*pr.prix;t+=st;totalQ+=q[k];lines+=pr.nom+" x "+q[k]+" = "+st+" FCFA%0A";detail+=pr.nom+" x "+q[k]+" = "+st.toLocaleString("fr-FR")+" FCFA<br>"}if(t==0){alert("Tapez une quantité pour un produit");return}let num="SG-"+new Date().toISOString().slice(2,10).replaceAll("-","")+"-"+Math.floor(1000+Math.random()*9000);let f=document.getElementById("facture");f.style.display="block";let logoPay=paiement=="Wave"?'<img src="wave.png" onerror="this.onerror=null;this.src=\'https://upload.wikimedia.org/wikipedia/commons/9/9e/Wave_logo.png\'">':paiement=="Orange Money"?'<img src="orange.png" onerror="this.onerror=null;this.src=\'https://upload.wikimedia.org/wikipedia/commons/8/8f/Orange_Money_logo.png\'">':"💵";f.innerHTML="<h3 style='text-align:center;color:#0a3d2a'>SARFY GROUP FARM - FACTURE</h3><p><b>N°:</b> "+num+"<br><b>Client:</b> "+u.nom+"<br><b>Contact:</b> "+u.tel+"<br><b>Commune:</b> "+com+"<br><b>Quartier:</b> "+quartier+"<br><b>Repère:</b> "+repere+"<br><b>Date livraison:</b> "+dat+"<br><b>Paiement choisi:</b> "+logoPay+" "+paiement+"</p><hr>"+detail+"<p><b>Quantité totale:</b> "+totalQ+" articles<br><b>Sous-total:</b> "+t.toLocaleString("fr-FR")+" FCFA</p><div class='total'>TOTAL À PAYER : "+t.toLocaleString("fr-FR")+" FCFA<br>Paiement : "+paiement+"</div><p style='text-align:center'>Merci pour votre confiance ! Livraison possible partout en Côte d’Ivoire 🛵</p>";f.scrollIntoView({behavior:"smooth"});let msg="NOUVELLE COMMANDE SARFY%0A%0AN° "+num+"%0AClient: "+u.nom+"%0AWhatsApp: "+u.tel+"%0ACommune: "+com+"%0AQuartier: "+quartier+"%0ARepère: "+repere+"%0ADate: "+dat+"%0APaiement: "+paiement+"%0AQuantite totale: "+totalQ+" articles%0A%0A"+lines+"TOTAL: "+t+" FCFA";window.open("https://wa.me/2250700972929?text="+msg,"_blank")}
+function commander(){let telSession=localStorage.getItem("sarfy_session");if(!telSession){showLogin();document.getElementById("splash").style.display="flex";alert("Connectez-vous à votre compte d'abord !");return}let u=JSON.parse(localStorage.getItem("sarfy_"+telSession));let nomF=document.getElementById("nomClient").value||u.nom;let telF=document.getElementById("telClient").value||u.tel;let adresseF=document.getElementById("adresseClient").value||document.getElementById("quartier").value||u.quartier||"";let com=document.getElementById("commune").value;let quartier=document.getElementById("quartier").value||adresseF;let repere=document.getElementById("repere").value||u.repere||"";let dat=document.getElementById("date").value||"";if(!nomF||!telF||!adresseF){alert("Remplissez Nom complet + Contact WhatsApp + Adresse de livraison");return}let t=0,lines="",detail="",totalQ=0;for(let k in q)if(q[k]>0){let pr=PRODUCTS[k];let st=q[k]*pr.prix;t+=st;totalQ+=q[k];lines+=pr.nom+" x "+q[k]+" = "+st+" FCFA%0A";detail+=pr.nom+" x "+q[k]+" = "+st.toLocaleString("fr-FR")+" FCFA<br>"}if(t==0){alert("Tapez une quantité pour un produit");return}let num="SG-"+new Date().toISOString().slice(2,10).replaceAll("-","")+"-"+Math.floor(1000+Math.random()*9000);let f=document.getElementById("facture");f.style.display="block";let logoPay=paiement=="Wave"?'<img src="wave.png" onerror="this.onerror=null;this.src=\'https://upload.wikimedia.org/wikipedia/commons/9/9e/Wave_logo.png\'">':paiement=="Orange Money"?'<img src="orange.png" onerror="this.onerror=null;this.src=\'https://upload.wikimedia.org/wikipedia/commons/8/8f/Orange_Money_logo.png\'">':"💵";f.innerHTML="<h3 style='text-align:center;color:#0a3d2a'>SARFY GROUP FARM - FACTURE</h3><p><b>N°:</b> "+num+"<br><b>Client:</b> "+nomF+"<br><b>Contact:</b> "+telF+"<br><b>Adresse:</b> "+adresseF+"<br><b>Commune:</b> "+com+"<br><b>Quartier:</b> "+quartier+"<br><b>Repère:</b> "+repere+"<br><b>Date livraison:</b> "+dat+"<br><b>Paiement choisi:</b> "+logoPay+" "+paiement+"</p><hr>"+detail+"<p><b>Quantité totale:</b> "+totalQ+" articles<br><b>Sous-total:</b> "+t.toLocaleString("fr-FR")+" FCFA</p><div class='total'>TOTAL À PAYER : "+t.toLocaleString("fr-FR")+" FCFA<br>Paiement : "+paiement+"</div><p style='text-align:center'>Merci pour votre confiance ! Livraison possible partout en Côte d’Ivoire 🛵</p>";f.scrollIntoView({behavior:"smooth"});let msg="NOUVELLE COMMANDE SARFY%0A%0AN° "+num+"%0AClient: "+nomF+"%0AWhatsApp: "+telF+"%0AAdresse: "+adresseF+"%0ACommune: "+com+"%0AQuartier: "+quartier+"%0ARepère: "+repere+"%0ADate: "+dat+"%0APaiement: "+paiement+"%0AQuantite totale: "+totalQ+" articles%0A%0A"+lines+"TOTAL: "+t+" FCFA";window.open("https://wa.me/2250700972929?text="+msg,"_blank")}
 window.onload=function(){renderGrid();update();localStorage.removeItem("sarfy_session");document.getElementById("splash").style.display="flex";document.body.style.overflow="hidden";showLogin()};
 </script>
 </body>
